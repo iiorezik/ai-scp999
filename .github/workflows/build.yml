@@ -1,0 +1,16 @@
+name: Build EXE
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install PySide6 pyinstaller
+      - run: pyinstaller --noconfirm --onefile --windowed --name SCP999 --add-data "front.png;." --add-data "left.png;." --add-data "right.png;." --add-data "sounds;sounds" scp999.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: SCP999
+          path: dist/SCP999.exe
