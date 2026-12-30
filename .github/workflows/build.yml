@@ -9,7 +9,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install PySide6 pyinstaller
-      - run: pyinstaller --noconfirm --onefile --windowed --name SCP999 --add-data "front.png;." --add-data "left.png;." --add-data "right.png;." --add-data "sounds;sounds" scp999.py
+      - run: pyinstaller --noconfirm --onefile --windowed --name SCP999 --icon icon.ico --add-data "icon.ico;." --add-data "sounds;sounds" scp999.py
       - uses: actions/upload-artifact@v7
         with:
           name: SCP999
